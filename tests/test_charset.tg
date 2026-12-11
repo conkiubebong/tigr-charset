@@ -1,0 +1,143 @@
+# tests/test_charset.tg
+#
+# Tests for tigr-charset: charset detection and transcoding.
+# Run from the repo root with:
+#   daomai run --strict tests\test_charset.tg
+#
+# Coverage:
+#   - BOM detection (UTF-8, UTF-16LE, UTF-16BE, none)
+#   - UTF-8 round-trip encode/decode
+#   - windows-1252 decode: byte 0x80 -> U+20AC (euro sign)
+#   - UTF-16LE decode
+#   - is_utf8 (True for valid UTF-8, False for invalid)
+#   - detect on pure ASCII (-> "windows-1252")
+#   - detect on UTF-8 BOM (-> "UTF-8")
+#   - transcode windows-1252 -> UTF-8
+
+import charset
+
+ok = True
+
+# --- sniff_bom ---
+
+bom_utf8: list[int] = [0xEF, 0xBB, 0xBF]
+if charset.sniff_bom(bom_utf8) != "UTF-8":
+    print("FAIL sniff_bom_utf8")
+    ok = False
+
+bom_utf16le: list[int] = [0xFF, 0xFE]
+if charset.sniff_bom(bom_utf16le) != "UTF-16LE":
+    print("FAIL sniff_bom_utf16le")
+    ok = False
+
+bom_utf16be: list[int] = [0xFE, 0xFF]
+if charset.sniff_bom(bom_utf16be) != "UTF-16BE":
+    print("FAIL sniff_bom_utf16be")
+    ok = False
+
+no_bom: list[int] = [0x48, 0x65, 0x6C, 0x6C, 0x6F]
+if charset.sniff_bom(no_bom) != "":
+    print("FAIL sniff_bom_none")
+    ok = False
+
+# --- UTF-8 round-trip ---
+
+ascii_text = "Hello, World!"
+utf8_bytes = charset.encode(ascii_text, "UTF-8")
+roundtripped = charset.decode(utf8_bytes, "UTF-8")
+if roundtripped != ascii_text:
+    print("FAIL utf8_roundtrip_ascii")
+    ok = False
+
+# Check that the encode produced the expected bytes for "Hello"
+if utf8_bytes[0] != 72 or utf8_bytes[1] != 101 or utf8_bytes[2] != 108:
+    print("FAIL utf8_encode_bytes")
+    ok = False
+
+# --- windows-1252 decode: 0x80 -> U+20AC (euro sign) ---
+
+euro_bytes: list[int] = [0x80]
+euro_str = charset.decode(euro_bytes, "windows-1252")
+if ord(euro_str[0]) != 0x20AC:
+    print("FAIL win1252_euro_decode")
+    ok = False
+
+# --- windows-1252 decode: ASCII range ---
+
+win_ascii: list[int] = [0x41, 0x42, 0x43]
+win_ascii_str = charset.decode(win_ascii, "windows-1252")
+if win_ascii_str != "ABC":
+    print("FAIL win1252_ascii_decode")
+    ok = False
+
+# --- UTF-16LE decode ---
+
+# "AB" encoded as UTF-16LE: 0x41 0x00 0x42 0x00
+utf16le_data: list[int] = [0x41, 0x00, 0x42, 0x00]
+utf16le_str = charset.decode(utf16le_data, "UTF-16LE")
+if utf16le_str != "AB":
+    print("FAIL utf16le_decode_ab")
+    ok = False
+
+# UTF-16LE with BOM: FF FE then "A" (0x41 0x00)
+utf16le_bom: list[int] = [0xFF, 0xFE, 0x41, 0x00]
+utf16le_bom_str = charset.decode(utf16le_bom, "UTF-16LE")
+if utf16le_bom_str != "A":
+    print("FAIL utf16le_bom_skip")
+    ok = False
+
+# --- is_utf8 ---
+
+valid_utf8: list[int] = [0x48, 0x65, 0x6C, 0x6C, 0x6F]
+if not charset.is_utf8(valid_utf8):
+    print("FAIL is_utf8_ascii_true")
+    ok = False
+
+# U+00E9 (e acute) in UTF-8: 0xC3 0xA9
+valid_utf8_2: list[int] = [0x41, 0xC3, 0xA9, 0x42]
+if not charset.is_utf8(valid_utf8_2):
+    print("FAIL is_utf8_multibyte_true")
+    ok = False
+
+# 0xFF is not valid UTF-8
+invalid_utf8: list[int] = [0xFF, 0xFE]
+if charset.is_utf8(invalid_utf8):
+    print("FAIL is_utf8_invalid_false")
+    ok = False
+
+# 0x80 alone is not valid UTF-8 (continuation without lead)
+invalid_utf8_2: list[int] = [0x80]
+if charset.is_utf8(invalid_utf8_2):
+    print("FAIL is_utf8_lone_continuation_false")
+    ok = False
+
+# --- detect: pure ASCII -> "windows-1252" ---
+
+pure_ascii: list[int] = [0x48, 0x65, 0x6C, 0x6C, 0x6F, 0x20, 0x57, 0x6F, 0x72, 0x6C, 0x64]
+detected_ascii = charset.detect(pure_ascii)
+if detected_ascii != "windows-1252":
+    print("FAIL detect_ascii got=" + detected_ascii)
+    ok = False
+
+# --- detect: UTF-8 BOM -> "UTF-8" ---
+
+utf8_bom_data: list[int] = [0xEF, 0xBB, 0xBF, 0x48, 0x65, 0x6C, 0x6C, 0x6F]
+detected_utf8_bom = charset.detect(utf8_bom_data)
+if detected_utf8_bom != "UTF-8":
+    print("FAIL detect_utf8_bom got=" + detected_utf8_bom)
+    ok = False
+
+# --- transcode: windows-1252 -> UTF-8 ---
+# 0x80 in windows-1252 = U+20AC = UTF-8 bytes E2 82 AC
+
+w1252_input: list[int] = [0x80]
+utf8_output = charset.transcode(w1252_input, "windows-1252", "UTF-8")
+if len(utf8_output) != 3:
+    print("FAIL transcode_w1252_utf8_len got=" + str(len(utf8_output)))
+    ok = False
+if len(utf8_output) == 3:
+    if utf8_output[0] != 0xE2 or utf8_output[1] != 0x82 or utf8_output[2] != 0xAC:
+        print("FAIL transcode_w1252_utf8_bytes")
+        ok = False
+
+print("ALL OK: " + str(ok))

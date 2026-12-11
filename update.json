@@ -1,0 +1,14 @@
+{
+    "name":  "tigr-charset",
+    "description":  "Charset detection and transcoding for Tigr: detect encoding from bytes, transcode between UTF-8, Latin-1, GBK, Shift-JIS and others. Port of encoding_rs (Mozilla, MIT/Apache-2.0).",
+    "latest":  "",
+    "versions":  {
+
+                 },
+    "imports":  [
+                    "charset"
+                ],
+    "verified_targets":  [
+
+                         ]
+}
