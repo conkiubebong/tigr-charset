@@ -9,6 +9,7 @@ Import name: `charset`
 | `_utf8.tg` | `utf8_decode`, `utf8_encode`, `_utf8_check` |
 | `_utf16.tg` | `utf16le_decode`, `utf16be_decode` |
 | `_windows1252.tg` | `win1252_decode`, `win1252_encode`, `_WIN1252_HIGH` table |
+| `docs/` | User documentation, start at [docs/README.md](docs/README.md) |
 
 ## Public API
 
