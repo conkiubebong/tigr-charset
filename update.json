@@ -4,8 +4,17 @@
   "summary": "Charset detection and transcoding between UTF-8, Latin-1, UTF-16, GBK, Shift-JIS and others, ported from encoding_rs.",
   "domain": "text",
   "use_when": "Detect a text encoding from bytes or BOM or convert between legacy charsets and UTF-8.",
-  "keywords": ["charset", "encoding detection", "transcode", "latin-1", "windows-1252", "utf-16", "gbk", "shift-jis"],
-  "latest": "v0.2.0",
+  "keywords": [
+    "charset",
+    "encoding detection",
+    "transcode",
+    "latin-1",
+    "windows-1252",
+    "utf-16",
+    "gbk",
+    "shift-jis"
+  ],
+  "latest": "v0.2.1",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-charset/releases/download/v0.1.0/tigr-charset-v0.1.0.zip",
@@ -16,6 +25,12 @@
     "v0.2.0": {
       "url": "https://github.com/conkiubebong/tigr_charset/releases/download/v0.2.0/tigr_charset-v0.2.0.zip",
       "sha256": "c98a12979a85d56408dba93414d604221d6ec0dd6dfb78c8a628b82c138a7672",
+      "date": "2026-12-15",
+      "dependencies": {}
+    },
+    "v0.2.1": {
+      "url": "https://github.com/conkiubebong/tigr_charset/releases/download/v0.2.1/tigr_charset-v0.2.1.zip",
+      "sha256": "eb2449e7e6aa4ef8ca42d46b48031d1cf494a1bb9c9a80c6f93b72441335c8f2",
       "date": "2026-12-15",
       "dependencies": {}
     }
