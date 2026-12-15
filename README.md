@@ -1,11 +1,11 @@
-# tigr-charset
+# tigr_charset
 
 Charset detection and transcoding for Tigr: detect an encoding from bytes or a BOM, decode UTF-8, windows-1252 (Latin-1), UTF-16LE and UTF-16BE, and encode UTF-8 and windows-1252. A conceptual port of [encoding_rs](https://github.com/hsivonen/encoding_rs). CJK encodings cannot be decoded or encoded. Verified on Windows x64.
 
 ## Install
 
 ```sh
-daomai install tigr-charset
+daomai install tigr_charset
 ```
 
 ## Quick start

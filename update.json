@@ -1,21 +1,19 @@
 {
-    "name":  "tigr-charset",
-    "description":  "Charset detection and transcoding for Tigr: detect encoding from bytes, transcode between UTF-8, Latin-1, GBK, Shift-JIS and others. Port of encoding_rs (Mozilla, MIT/Apache-2.0).",
-    "latest":  "v0.1.0",
-    "versions":  {
-                     "v0.1.0":  {
-                                    "url":  "https://github.com/conkiubebong/tigr-charset/releases/download/v0.1.0/tigr-charset-v0.1.0.zip",
-                                    "sha256":  "389a8d8dbcf18030a1681977c199634e3a22cef486c7f526d23e662714c394e2",
-                                    "date":  "2026-12-12",
-                                    "dependencies":  {
-
-                                                     }
-                                }
-                 },
-    "imports":  [
-                    "charset"
-                ],
-    "verified_targets":  [
-                             "windows-x64"
-                         ]
+  "name": "tigr_charset",
+  "description": "Charset detection and transcoding for Tigr: detect encoding from bytes, transcode between UTF-8, Latin-1, GBK, Shift-JIS and others. Port of encoding_rs (Mozilla, MIT/Apache-2.0).",
+  "latest": "v0.1.0",
+  "versions": {
+    "v0.1.0": {
+      "url": "https://github.com/conkiubebong/tigr-charset/releases/download/v0.1.0/tigr-charset-v0.1.0.zip",
+      "sha256": "389a8d8dbcf18030a1681977c199634e3a22cef486c7f526d23e662714c394e2",
+      "date": "2026-12-12",
+      "dependencies": {}
+    }
+  },
+  "imports": [
+    "charset"
+  ],
+  "verified_targets": [
+    "windows-x64"
+  ]
 }

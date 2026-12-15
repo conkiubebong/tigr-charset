@@ -1,4 +1,4 @@
-# tigr-charset documentation
+# tigr_charset documentation
 
 - [Detection](detection.md): `detect`, `sniff_bom`, `is_utf8`, and the limits of the heuristics.
 - [Decoding, encoding and transcoding](transcoding.md): `decode`, `encode`, `transcode`, the encoding names, and error handling.
