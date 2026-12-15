@@ -1,6 +1,6 @@
 # charset/__init__.tg
 #
-# tigr-charset public API: charset detection and transcoding.
+# tigr_charset public API: charset detection and transcoding.
 # Port of encoding_rs concepts (Mozilla, MIT/Apache-2.0).
 #
 # Public functions: detect, decode, encode, transcode, is_utf8, sniff_bom.

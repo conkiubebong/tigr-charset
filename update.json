@@ -1,6 +1,10 @@
 {
   "name": "tigr_charset",
   "description": "Charset detection and transcoding for Tigr: detect encoding from bytes, transcode between UTF-8, Latin-1, GBK, Shift-JIS and others. Port of encoding_rs (Mozilla, MIT/Apache-2.0).",
+  "summary": "Charset detection and transcoding between UTF-8, Latin-1, UTF-16, GBK, Shift-JIS and others, ported from encoding_rs.",
+  "domain": "text",
+  "use_when": "Detect a text encoding from bytes or BOM or convert between legacy charsets and UTF-8.",
+  "keywords": ["charset", "encoding detection", "transcode", "latin-1", "windows-1252", "utf-16", "gbk", "shift-jis"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {

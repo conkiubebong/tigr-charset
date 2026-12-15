@@ -1,6 +1,6 @@
 # charset/_detect.tg
 #
-# Charset detection for the tigr-charset module.
+# Charset detection for the tigr_charset module.
 #
 # detect(): check BOM first, then heuristics for UTF-8 (multi-byte ratio),
 # then CJK pair counting (GBK / Shift_JIS / EUC-KR / Big5), defaulting to

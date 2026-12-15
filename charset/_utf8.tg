@@ -1,12 +1,12 @@
 # charset/_utf8.tg
 #
-# UTF-8 encode and decode for the tigr-charset module.
+# UTF-8 encode and decode for the tigr_charset module.
 #
 # decode: parse 1-4 byte UTF-8 sequences from list[int] bytes into a Tigr str
 # via chr(). Invalid sequences are replaced with U+FFFD (replacement character)
 # so the function never hard-fails (no raise/try - see KNOWN_COMPILER_GAPS.md
 # gaps #3/#4 on raise/try; this module uses the established silent-substitution
-# convention shared by tigr-base64, tigr-binformat, and others).
+# convention shared by tigr_base64, tigr_binformat, and others).
 #
 # encode: use ord() on each Tigr str character and build the UTF-8 multi-byte
 # sequence. All Tigr str characters are Unicode codepoints, so every char can be

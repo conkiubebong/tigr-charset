@@ -1,6 +1,6 @@
 # charset/_utf16.tg
 #
-# UTF-16LE and UTF-16BE decode for the tigr-charset module.
+# UTF-16LE and UTF-16BE decode for the tigr_charset module.
 #
 # Both decoders skip a leading BOM if present (FF FE for LE, FE FF for BE)
 # and handle surrogate pairs (0xD800-0xDBFF high + 0xDC00-0xDFFF low) for

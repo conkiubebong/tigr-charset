@@ -1,6 +1,6 @@
 # tests/test_charset.tg
 #
-# Tests for tigr-charset: charset detection and transcoding.
+# Tests for tigr_charset: charset detection and transcoding.
 # Run from the repo root with:
 #   daomai run --strict tests\test_charset.tg
 #
